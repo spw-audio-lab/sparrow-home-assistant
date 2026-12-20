@@ -44,3 +44,7 @@ data:
 ## English
 
 Local media player integration for Sparrow HomeMusic. Requires compatible development firmware and Home Assistant 2026.5.1 or later. Use the install link above with Marketplace or HACS, then confirm discovery under Settings → Devices & services or enter the local IPv4 address. Announcements require active DLNA playback over AUX. Use on a trusted LAN only.
+
+## 许可
+
+本仓库的集成代码采用 [GPL-3.0-only](LICENSE)。Sparrow 固件、品牌名称和图标不在本代码许可范围内。

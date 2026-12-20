@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Bounded conversion of HA-generated speech, no remote URL inputs."""
 import asyncio
 import math

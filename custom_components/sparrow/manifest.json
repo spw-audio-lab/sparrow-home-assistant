@@ -4,6 +4,7 @@
   "after_dependencies": [
     "tts"
   ],
+  "categories": ["media_entertainment.speakers_audio"],
   "codeowners": [
     "@spw-audio-lab"
   ],

@@ -1,8 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """A single entity follows the actual owner. Never start another input for speech."""
 import asyncio
 from datetime import timedelta
 
-from homeassistant.components import tts
 from homeassistant.components.media_player import (
     MediaPlayerEntity, MediaPlayerEntityFeature as Feature, MediaPlayerState,
 )
@@ -84,6 +84,7 @@ class Sparrow(MediaPlayerEntity):
         if media_id == "sparrow://bell":
             pcm = await self.hass.async_add_executor_job(bell)
         elif media_id.startswith("media-source://tts/"):
+            from homeassistant.components import tts
             try:
                 async with asyncio.timeout(12):
                     _, audio = await tts.async_get_media_source_audio(self.hass, media_id)

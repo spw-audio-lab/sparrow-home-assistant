@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 from ipaddress import IPv4Address
 
 import voluptuous as vol
@@ -14,6 +15,9 @@ class SparrowFlow(ConfigFlow, domain=DOMAIN):
             raise ValueError
         self.host = str(ip)
         info = await request(self.hass, self.host)
+        return info
+
+    async def identify(self, info):
         await self.async_set_unique_id(info["id"])
         self._abort_if_unique_id_configured(updates={"host": self.host})
         self.title = info.get("name") or "Sparrow"
@@ -25,19 +29,21 @@ class SparrowFlow(ConfigFlow, domain=DOMAIN):
         errors = {}
         if user_input:
             try:
-                await self.probe(user_input["host"].strip())
+                info = await self.probe(user_input["host"].strip())
             except (ValueError, HomeAssistantError):
                 errors["base"] = "cannot_connect"
             else:
+                await self.identify(info)
                 return self.finish()
         return self.async_show_form(step_id="user", errors=errors,
                                     data_schema=vol.Schema({vol.Required("host"): str}))
 
     async def async_step_zeroconf(self, discovery_info):
         try:
-            await self.probe(discovery_info.host)
+            info = await self.probe(discovery_info.host)
         except (ValueError, HomeAssistantError):
             return self.async_abort(reason="cannot_connect")
+        await self.identify(info)
         self.context["title_placeholders"] = {"name": self.title}
         return await self.async_step_confirm()
 
