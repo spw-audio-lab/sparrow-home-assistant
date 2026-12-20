@@ -1,0 +1,22 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "data": {
+          "host": "Sparrow LAN IPv4 address"
+        }
+      },
+      "confirm": {
+        "description": "Add {name} ({host})?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Check the LAN address and that your firmware supports Sparrow home control."
+    },
+    "abort": {
+      "already_configured": "Already configured.",
+      "cannot_connect": "Sparrow API unavailable."
+    }
+  }
+}

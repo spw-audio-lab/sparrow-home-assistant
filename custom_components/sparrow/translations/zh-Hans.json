@@ -1,0 +1,22 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "data": {
+          "host": "Sparrow 局域网 IPv4 地址"
+        }
+      },
+      "confirm": {
+        "description": "添加 {name}（{host}）？"
+      }
+    },
+    "error": {
+      "cannot_connect": "请检查局域网地址及固件是否支持 Sparrow 家庭控制。"
+    },
+    "abort": {
+      "already_configured": "已添加这台设备。",
+      "cannot_connect": "设备暂时无法连接或固件尚不支持。"
+    }
+  }
+}

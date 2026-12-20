@@ -1,0 +1,22 @@
+{
+  "domain": "sparrow",
+  "name": "Sparrow HomeMusic",
+  "after_dependencies": [
+    "tts"
+  ],
+  "codeowners": [
+    "@spw-audio-lab"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "zeroconf"
+  ],
+  "documentation": "https://github.com/spw-audio-lab/sparrow-home-assistant",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/spw-audio-lab/sparrow-home-assistant/issues",
+  "version": "0.1.0",
+  "zeroconf": [
+    "_sparrow-music._tcp.local."
+  ]
+}
